@@ -1,0 +1,1480 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CBT PSAS Kelas 9 - B. Inggris & Seni Prakarya (90 Menit)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#EFF6FF',
+                            100: '#DBEAFE',
+                            200: '#BFDBFE',
+                            500: '#3B82F6',
+                            600: '#2563EB',
+                            700: '#1D4ED8',
+                            800: '#1E40AF',
+                            900: '#1E3A8A',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background-color: #F1F5F9;
+            color: #0F172A;
+            overscroll-behavior-y: contain;
+        }
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #EFF6FF;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #BFDBFE;
+            border-radius: 9999px;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .option-card {
+            transition: all 0.16s ease;
+        }
+        .option-card:active {
+            transform: scale(0.99);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-start bg-slate-100">
+
+    <!-- App Container (Mobile-First App Shell) -->
+    <div id="app" class="w-full max-w-2xl min-h-screen bg-slate-50 shadow-xl flex flex-col relative overflow-x-hidden border-x border-slate-200/80">
+        
+        <!-- Sticky Top App Bar -->
+        <header class="sticky top-0 z-30 bg-gradient-to-r from-brand-700 to-brand-600 text-white px-4 py-3.5 shadow-md flex items-center justify-between">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-white/15 backdrop-blur-sm flex items-center justify-center border border-white/20 shrink-0">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                    </svg>
+                </div>
+                <div class="truncate">
+                    <h1 id="headerTitle" class="text-sm font-extrabold tracking-tight leading-none truncate">CBT PSAS KELAS 9</h1>
+                    <p id="headerSubtitle" class="text-[11px] text-brand-100 font-medium mt-0.5 truncate">Semester Ganjil • 30 Soal • 90 Menit</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <!-- Sound Toggle -->
+                <button id="soundToggleBtn" onclick="toggleSound()" title="Suara Efek" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 transition active:scale-95">
+                    <svg id="soundOnIcon" class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+                    </svg>
+                    <svg id="soundOffIcon" class="w-4 h-4 text-white hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+                    </svg>
+                </button>
+
+                <!-- Timer Badge (Only visible after pressing Start Ujian) -->
+                <div id="timerContainer" class="hidden items-center gap-1.5 bg-white text-brand-700 px-3 py-1.5 rounded-xl font-bold text-xs shadow-sm border border-brand-200">
+                    <svg class="w-3.5 h-3.5 text-brand-600 animate-pulse" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span id="timerDisplay" class="tabular-nums tracking-wide">01:30:00</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ==================== PAGE 1: HOME / SUBJECT SELECTION ==================== -->
+        <main id="homePage" class="flex-1 p-4 sm:p-6 flex flex-col justify-between fade-in">
+            <div class="space-y-5">
+                <!-- Welcome Banner -->
+                <div class="bg-white rounded-2xl p-5 border border-brand-100 shadow-sm relative overflow-hidden">
+                    <div class="absolute -right-6 -top-6 w-28 h-28 bg-brand-50 rounded-full opacity-80 pointer-events-none"></div>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold mb-2.5 border border-brand-200/70">
+                        <span class="w-2 h-2 rounded-full bg-brand-600"></span>
+                        Simulasi PSAS Kelas 9 SMP
+                    </span>
+                    <h2 class="text-xl font-extrabold text-slate-900 leading-snug">Pilih Mata Pelajaran Ujian</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">
+                        Waktu ujian <span class="font-bold text-brand-700">90 Menit (01:30:00)</span> belum berjalan di halaman ini. Pilih mata pelajaran terlebih dahulu, lalu tekan tombol <span class="font-bold text-slate-700">Start Ujian</span> untuk memulai.
+                    </p>
+
+                    <!-- Student Name Input -->
+                    <div class="mt-4">
+                        <label for="studentNameInput" class="block text-xs font-bold text-slate-700 mb-1.5">Nama Peserta (Opsional)</label>
+                        <input type="text" id="studentNameInput" placeholder="Masukkan nama lengkap kamu..." class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition">
+                    </div>
+                </div>
+
+                <!-- Subject Cards (Separated Pages per Subject) -->
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Pilih Salah Satu Halaman Mapel</h3>
+                        <span class="text-[11px] font-semibold text-brand-600">Tap kartu untuk memilih</span>
+                    </div>
+
+                    <!-- Card 1: Bahasa Inggris -->
+                    <div id="card-inggris" onclick="selectSubject('inggris')" class="option-card cursor-pointer bg-white rounded-2xl p-4 border-2 border-brand-600 bg-brand-50/30 shadow-sm relative">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-12 h-12 rounded-2xl bg-brand-600 text-white flex items-center justify-center shrink-0 shadow-sm font-extrabold text-base">
+                                EN
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h4 class="font-extrabold text-slate-900 text-base">Bahasa Inggris</h4>
+                                    <span id="badge-inggris" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-600 text-white">Dipilih</span>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-0.5 line-clamp-2">Hope & Wish, Agreement, Label, Procedure, Narrative Text, Report Text, Passive Voice.</p>
+                                <div class="flex flex-wrap items-center gap-2 mt-3 text-[11px] font-semibold text-slate-600">
+                                    <span class="px-2 py-1 rounded-lg bg-slate-100">30 Soal</span>
+                                    <span class="px-2 py-1 rounded-lg bg-slate-100">90 Menit (01:30:00)</span>
+                                    <span class="px-2 py-1 rounded-lg bg-brand-50 text-brand-700">4 Bentuk Soal</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Seni dan Prakarya -->
+                    <div id="card-seni" onclick="selectSubject('seni')" class="option-card cursor-pointer bg-white rounded-2xl p-4 border-2 border-slate-200 hover:border-brand-300 shadow-sm relative">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-12 h-12 rounded-2xl bg-sky-100 text-brand-700 flex items-center justify-center shrink-0 font-extrabold text-base border border-sky-200">
+                                SP
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h4 class="font-extrabold text-slate-900 text-base">Seni dan Prakarya</h4>
+                                    <span id="badge-seni" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500">Pilih</span>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-0.5 line-clamp-2">Seni Lukis, Patung, Grafis, Kerajinan Bahan Keras, Instalasi Listrik, Pengolahan Peternakan & Perikanan.</p>
+                                <div class="flex flex-wrap items-center gap-2 mt-3 text-[11px] font-semibold text-slate-600">
+                                    <span class="px-2 py-1 rounded-lg bg-slate-100">30 Soal</span>
+                                    <span class="px-2 py-1 rounded-lg bg-slate-100">90 Menit (01:30:00)</span>
+                                    <span class="px-2 py-1 rounded-lg bg-brand-50 text-brand-700">4 Bentuk Soal</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question Composition Breakdown (30 Questions) -->
+                <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm">
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z" />
+                        </svg>
+                        Komposisi 30 Soal Per Mata Pelajaran
+                    </h4>
+                    <div class="grid grid-cols-2 gap-2.5 text-xs">
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                            <span class="font-extrabold text-brand-700 block">No. 1 – 20 (20 Soal)</span>
+                            <span class="text-slate-600 font-medium">Pilihan Ganda (A, B, C, D)</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                            <span class="font-extrabold text-brand-700 block">No. 21 – 24 (4 Soal)</span>
+                            <span class="text-slate-600 font-medium">PG Kompleks (4 Pernyataan)</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                            <span class="font-extrabold text-brand-700 block">No. 25 – 28 (4 Soal)</span>
+                            <span class="text-slate-600 font-medium">Benar / Salah (4 Pernyataan)</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                            <span class="font-extrabold text-brand-700 block">No. 29 – 30 (2 Soal)</span>
+                            <span class="text-slate-600 font-medium">Uraian / Esai + Rubrik Kunci</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Start Button Footer -->
+            <div class="pt-6 pb-2">
+                <button onclick="startExam()" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-brand-700 to-brand-600 hover:from-brand-800 hover:to-brand-700 text-white font-extrabold text-base shadow-lg shadow-brand-600/30 flex items-center justify-center gap-2.5 transition active:scale-[0.98]">
+                    <span>START UJIAN</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                    </svg>
+                </button>
+                <p id="selectedSubjectHint" class="text-center text-[11px] text-slate-500 font-medium mt-2.5">
+                    Mapel terpilih: <span class="font-bold text-brand-700">Bahasa Inggris</span> • Timer <span class="font-bold">01:30:00</span> dimulai setelah tombol ditekan.
+                </p>
+            </div>
+        </main>
+
+        <!-- ==================== PAGE 2: EXAM WORKSPACE ==================== -->
+        <section id="examPage" class="hidden flex-1 flex-col justify-between fade-in">
+            <!-- Sub-header: Question Info, Daftar Soal & Selesai Ujian -->
+            <div class="bg-white border-b border-slate-200 px-4 py-3 sticky top-[60px] z-20 shadow-xs space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <span id="questionNumberBadge" class="px-2.5 py-1 rounded-lg bg-brand-600 text-white font-extrabold text-xs">
+                            Soal 1 / 30
+                        </span>
+                        <span id="questionTypeBadge" class="px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 border border-brand-200 font-bold text-[11px]">
+                            Pilihan Ganda
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="toggleNavModal(true)" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition active:scale-95">
+                            <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+                            </svg>
+                            <span>Daftar Soal (<span id="answeredCountMini">0</span>/30)</span>
+                        </button>
+
+                        <button onclick="openSubmitModal()" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-2xs transition active:scale-95">
+                            Selesai
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Horizontal Number Strip -->
+                <div id="quickNumberStrip" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+                    <!-- Quick pills 1-30 injected via JS -->
+                </div>
+
+                <!-- Linear Progress Bar -->
+                <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                    <div id="examProgressBar" class="h-full bg-brand-600 transition-all duration-300" style="width: 3.33%"></div>
+                </div>
+            </div>
+
+            <!-- Question Content Area -->
+            <div id="questionContainer" class="flex-1 p-4 sm:p-5 space-y-4 overflow-y-auto">
+                <!-- Dynamic Question Injected Here -->
+            </div>
+
+            <!-- Bottom Navigation Bar (Sebelumnya, Ragu-ragu, Selanjutnya) -->
+            <div class="sticky bottom-0 z-20 bg-white border-t border-slate-200 px-3 sm:px-4 py-3 flex items-center justify-between gap-2 shadow-[0_-4px_12px_rgba(0,0,0,0.03)]">
+                <button id="prevBtn" onclick="prevQuestion()" class="px-3.5 py-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold text-xs flex items-center gap-1 disabled:opacity-40 disabled:pointer-events-none transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                    </svg>
+                    <span>Sebelumnya</span>
+                </button>
+
+                <!-- Tandai Ragu-ragu -->
+                <button id="doubtBtn" onclick="toggleDoubt()" class="px-3 py-3 rounded-xl border-2 border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-xs flex items-center gap-1.5 transition active:scale-95">
+                    <span id="doubtCheckIcon" class="w-4 h-4 rounded-sm border border-amber-500 flex items-center justify-center bg-white text-amber-600 font-black text-[10px]"></span>
+                    <span>Ragu-ragu</span>
+                </button>
+
+                <button id="nextBtn" onclick="nextQuestion()" class="flex-1 py-3 px-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs flex items-center justify-center gap-1 shadow-sm transition active:scale-[0.98]">
+                    <span>Selanjutnya</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                    </svg>
+                </button>
+
+                <button id="finishBtn" onclick="openSubmitModal()" class="hidden flex-1 py-3 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs items-center justify-center gap-1 shadow-sm transition active:scale-[0.98]">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                    </svg>
+                    <span>Selesai Ujian</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 3: RESULT & REVIEW ==================== -->
+        <section id="resultPage" class="hidden flex-1 flex-col p-4 sm:p-6 space-y-5 fade-in">
+            <!-- Score Card -->
+            <div class="bg-gradient-to-br from-brand-800 via-brand-700 to-brand-600 rounded-3xl p-6 text-white shadow-lg relative overflow-hidden">
+                <div class="absolute -right-8 -bottom-8 w-36 h-36 bg-white/10 rounded-full pointer-events-none"></div>
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <span id="resultSubjectLabel" class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold mb-2">Bahasa Inggris</span>
+                        <h2 id="resultStudentName" class="text-lg font-extrabold">Peserta Latihan PSAS</h2>
+                        <p id="resultTimeSpent" class="text-xs text-brand-100 mt-0.5">Waktu pengerjaan: 25 menit 10 detik</p>
+                    </div>
+                    <div class="text-center bg-white text-brand-800 rounded-2xl px-4 py-3 shadow-md min-w-[96px] shrink-0">
+                        <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Skor Otomatis</span>
+                        <span id="finalScoreValue" class="text-3xl font-black text-brand-700 leading-tight">0</span>
+                        <span class="block text-[10px] font-bold text-slate-500">No. 1–28</span>
+                    </div>
+                </div>
+
+                <!-- Summary Stats -->
+                <div class="grid grid-cols-4 gap-2 mt-5 pt-4 border-t border-white/15 text-center">
+                    <div class="bg-white/10 rounded-xl p-2">
+                        <span id="statCorrect" class="block text-sm sm:text-base font-extrabold text-emerald-300">0</span>
+                        <span class="text-[10px] text-brand-100">Sempurna</span>
+                    </div>
+                    <div class="bg-white/10 rounded-xl p-2">
+                        <span id="statPartial" class="block text-sm sm:text-base font-extrabold text-amber-300">0</span>
+                        <span class="text-[10px] text-brand-100">Sebagian</span>
+                    </div>
+                    <div class="bg-white/10 rounded-xl p-2">
+                        <span id="statWrong" class="block text-sm sm:text-base font-extrabold text-rose-300">0</span>
+                        <span class="text-[10px] text-brand-100">Salah</span>
+                    </div>
+                    <div class="bg-white/10 rounded-xl p-2">
+                        <span id="statEssay" class="block text-sm sm:text-base font-extrabold text-sky-200">2</span>
+                        <span class="text-[10px] text-brand-100">Uraian</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Banner for Essay Self-Assessment -->
+            <div class="bg-brand-50 border border-brand-200 rounded-2xl p-3.5 text-xs text-brand-900 flex items-start gap-2.5">
+                <svg class="w-5 h-5 text-brand-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+                </svg>
+                <p class="leading-relaxed">
+                    <span class="font-extrabold">Catatan Penilaian:</span> Skor otomatis di atas dihitung dari 28 soal objektif (PG, PG Kompleks, Benar/Salah). Untuk soal <span class="font-bold">Uraian No. 29 & 30</span>, silakan cocokan jawabanmu menggunakan <span class="font-bold">Rubrik Koreksi Mandiri</span> di bagian bawah pembahasan.
+                </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button onclick="retryCurrentSubject()" class="py-3 px-4 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+                    </svg>
+                    <span>Ulangi Mapel Ini</span>
+                </button>
+                <button onclick="goToHome()" class="py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+                    </svg>
+                    <span>Kembali ke Halaman Pilih Mapel</span>
+                </button>
+            </div>
+
+            <!-- Detailed Review Section -->
+            <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-extrabold text-slate-800">Pembahasan & Kunci Jawaban Lengkap</h3>
+                    <span class="text-xs text-slate-500 font-bold">30 Soal</span>
+                </div>
+                <div id="reviewListContainer" class="space-y-4 pb-8">
+                    <!-- Dynamic Review Cards -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MODAL: QUESTION NAVIGATION DRAWER ==================== -->
+        <div id="navModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+            <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl border border-slate-200 fade-in">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                    <div>
+                        <h3 class="font-extrabold text-slate-900 text-base">Daftar Nomor Soal (1–30)</h3>
+                        <p class="text-xs text-slate-500">Tap nomor untuk langsung menuju soal</p>
+                    </div>
+                    <button onclick="toggleNavModal(false)" class="p-2 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Legend -->
+                <div class="flex flex-wrap items-center gap-3 py-3 text-[11px] font-semibold text-slate-600">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded-sm bg-brand-600 inline-block"></span> Dijawab
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded-sm bg-amber-400 inline-block"></span> Ragu-ragu
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded-sm bg-white border-2 border-brand-600 inline-block"></span> Aktif
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded-sm bg-slate-100 border border-slate-300 inline-block"></span> Kosong
+                    </div>
+                </div>
+
+                <!-- Grid Numbers 1-30 -->
+                <div id="navGridContainer" class="grid grid-cols-5 gap-2 my-2 max-h-64 overflow-y-auto p-1">
+                    <!-- Buttons 1-30 -->
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-slate-100 flex gap-2.5">
+                    <button onclick="toggleNavModal(false)" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">Tutup</button>
+                    <button onclick="toggleNavModal(false); openSubmitModal();" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs">Selesai Ujian</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== MODAL: SUBMIT CONFIRMATION ==================== -->
+        <div id="submitModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+            <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl border border-slate-200 text-center fade-in">
+                <div class="w-14 h-14 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mx-auto mb-3 border border-brand-100">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <h3 class="text-lg font-extrabold text-slate-900">Selesaikan Ujian Sekarang?</h3>
+                <p id="submitSummaryText" class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">
+                    Kamu telah menjawab <span class="font-bold text-brand-700">0 dari 30</span> soal.
+                </p>
+                <div class="grid grid-cols-2 gap-2.5 mt-5">
+                    <button onclick="closeSubmitModal()" class="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition">
+                        Kembali Cek
+                    </button>
+                    <button onclick="submitExam(false)" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition">
+                        Ya, Selesai
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ==================== SOUND EFFECTS (WEB AUDIO API) ====================
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function playTone(freq = 520, duration = 0.06, type = 'sine') {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundOnIcon').classList.toggle('hidden', !soundEnabled);
+            document.getElementById('soundOffIcon').classList.toggle('hidden', soundEnabled);
+            if (soundEnabled) playTone(640, 0.08);
+        }
+
+        // ==================== QUESTION BANK (30 SOAL PER MAPEL, 90 MENIT) ====================
+        // Komposisi wajib:
+        // - No 1 - 20 : Pilihan Ganda (pg)
+        // - No 21 - 24: Pilihan Ganda Kompleks (pgk) -> TEPAT 4 pernyataan
+        // - No 25 - 28: Benar / Salah (bs) -> TEPAT 4 pernyataan
+        // - No 29 - 30: Uraian / Esai (essay) -> dengan panduan rubrik penilaian mandiri
+        const EXAM_DATA = {
+            inggris: {
+                title: "Bahasa Inggris",
+                durationSeconds: 90 * 60, // 90 menit = 5400 detik
+                questions: [
+                    // --- NO 1 - 20: PILIHAN GANDA ---
+                    {
+                        id: 1,
+                        type: "pg",
+                        passage: "Rina: \"I heard you won the first prize in the National English Storytelling Contest. Congratulations, Budi!\"\nBudi: \"Thank you so much, Rina. I couldn't have done it without our teacher's guidance.\"\nRina: \"You deserve it. _______________\"",
+                        question: "What is the most appropriate expression to complete Rina's sentence?",
+                        options: [
+                            "I hope you will fail next time.",
+                            "I wish you all the best for the provincial round!",
+                            "I disagree with your achievement.",
+                            "Don't mention it, you were just lucky."
+                        ],
+                        answer: 1,
+                        explanation: "Ungkapan doa dan harapan terbaik atas keberhasilan teman ('I wish you all the best...') paling tepat digunakan untuk melengkapi ucapan selamat."
+                    },
+                    {
+                        id: 2,
+                        type: "pg",
+                        passage: "Andi: \"In my opinion, plastic bags should be banned completely in all supermarkets to reduce environmental pollution.\"\nSiti: \"_______________. Plastic waste takes hundreds of years to decompose and harms marine animals.\"",
+                        question: "Which expression shows Siti's strong agreement with Andi's opinion?",
+                        options: [
+                            "I don't think so",
+                            "I couldn't agree more",
+                            "That's totally wrong",
+                            "I'm afraid I disagree"
+                        ],
+                        answer: 1,
+                        explanation: "'I couldn't agree more' berarti sangat setuju (strong agreement), sesuai dengan alasan pendukung Siti pada kalimat berikutnya."
+                    },
+                    {
+                        id: 3,
+                        type: "pg",
+                        passage: "MEDICINE LABEL — COUGH SYRUP\n• Active Ingredient: Dextromethorphan HBr 15 mg\n• Dosage: Adults & children 12 years and over: 2 teaspoons every 6 hours. Do not exceed 4 doses in 24 hours.\n• Warning: May cause drowsiness. Do not drive or operate heavy machinery.",
+                        question: "What is the maximum amount of cough syrup an adult can consume in 24 hours?",
+                        options: [
+                            "2 teaspoons",
+                            "4 teaspoons",
+                            "6 teaspoons",
+                            "8 teaspoons"
+                        ],
+                        answer: 3,
+                        explanation: "Satu dosis adalah 2 sendok teh (2 teaspoons) dan maksimal 4 dosis dalam 24 jam (2 × 4 = 8 teaspoons)."
+                    },
+                    {
+                        id: 4,
+                        type: "pg",
+                        passage: "Once upon a time in West Java, there lived a handsome young man named Sangkuriang. He liked hunting in the woods. One day, he unknowingly killed his own loyal dog, Tumang, because the dog refused to chase a wild boar. When his mother, Dayang Sumbi, found out, she was furious and hit Sangkuriang's head with a wooden spoon, leaving a permanent scar.",
+                        question: "Why did Dayang Sumbi hit Sangkuriang's head?",
+                        options: [
+                            "Because Sangkuriang refused to go hunting in the forest.",
+                            "Because Sangkuriang had killed Tumang, his faithful dog.",
+                            "Because Sangkuriang broke her favorite wooden spoon.",
+                            "Because Sangkuriang wanted to build a giant boat."
+                        ],
+                        answer: 1,
+                        explanation: "Dayang Sumbi memukul kepala Sangkuriang karena marah besar setelah mengetahui Sangkuriang membunuh anjing setianya, Tumang."
+                    },
+                    {
+                        id: 5,
+                        type: "pg",
+                        passage: "Komodo dragons (Varanus komodoensis) are the largest living lizards on Earth. They are native to several Indonesian islands, including Komodo, Rinca, Flores, and Gili Motang. Adult Komodo dragons can grow up to 3 meters in length and weigh around 70 kilograms. They are carnivorous reptiles with venomous bites that help weaken their prey.",
+                        question: "What is the main purpose of the Report Text above?",
+                        options: [
+                            "To entertain readers with a legend about Komodo Island.",
+                            "To describe general factual information about Komodo dragons.",
+                            "To explain how to care for lizards as domestic pets.",
+                            "To persuade tourists to hunt reptiles in Flores."
+                        ],
+                        answer: 1,
+                        explanation: "Report Text bertujuan mendeskripsikan fakta-fakta umum mengenai suatu objek/hewan secara ilmiah dan objektif."
+                    },
+                    {
+                        id: 6,
+                        type: "pg",
+                        question: "Change the active sentence into Passive Voice:\n\"Indonesian artisans make traditional batik fabrics using hot wax and canting.\"",
+                        options: [
+                            "Traditional batik fabrics is made by Indonesian artisans using hot wax and canting.",
+                            "Traditional batik fabrics are made by Indonesian artisans using hot wax and canting.",
+                            "Traditional batik fabrics were made by Indonesian artisans using hot wax and canting.",
+                            "Traditional batik fabrics are making by Indonesian artisans using hot wax and canting."
+                        ],
+                        answer: 1,
+                        explanation: "Kalimat aktif berbentuk Simple Present Tense dengan objek jamak 'traditional batik fabrics', sehingga bentuk pasifnya menggunakan 'are + V3 (made)'."
+                    },
+                    {
+                        id: 7,
+                        type: "pg",
+                        passage: "How to Make Instant Wedang Jahe:\n1. Boil 250 ml of water in a small pot.\n2. Crush 3 cm of fresh ginger and put it into the boiling water.\n3. Add two tablespoons of palm sugar and a pandan leaf.\n4. Simmer for 5 minutes until fragrant, then strain into a cup.",
+                        question: "What should you do right after crushing the fresh ginger?",
+                        options: [
+                            "Strain the mixture into a serving cup.",
+                            "Put the crushed ginger into the boiling water.",
+                            "Add palm sugar and turn off the stove immediately.",
+                            "Wash the pandan leaf with cold water."
+                        ],
+                        answer: 1,
+                        explanation: "Langkah ke-2 menyebutkan: 'Crush 3 cm of fresh ginger and put it into the boiling water.'"
+                    },
+                    {
+                        id: 8,
+                        type: "pg",
+                        question: "Complete the sentence with the correct Passive Voice verb:\n\"Borobudur Temple ___________ in the 9th century during the reign of the Syailendra Dynasty.\"",
+                        options: [
+                            "is built",
+                            "was built",
+                            "builds",
+                            "will be built"
+                        ],
+                        answer: 1,
+                        explanation: "Keterangan waktu lampau ('in the 9th century') dengan subjek tunggal memerlukan Simple Past Passive: 'was + V3 (was built)'."
+                    },
+                    {
+                        id: 9,
+                        type: "pg",
+                        passage: "A solar eclipse occurs when the Moon passes between the Sun and the Earth, casting a shadow over parts of the Earth. A total solar eclipse happens when the Moon completely blocks the Sun's bright face. During this brief phase, the sky becomes dark as if it were twilight.",
+                        question: "According to the text, when does a total solar eclipse happen?",
+                        options: [
+                            "When the Earth moves between the Sun and the Moon.",
+                            "When the Moon completely covers the bright face of the Sun.",
+                            "When the Sun casts a shadow onto the Moon at midnight.",
+                            "When clouds block sunlight for several hours."
+                        ],
+                        answer: 1,
+                        explanation: "Tertulis jelas pada kalimat kedua: 'A total solar eclipse happens when the Moon completely blocks the Sun's bright face.'"
+                    },
+                    {
+                        id: 10,
+                        type: "pg",
+                        passage: "Dina: \"Look at the dark clouds in the sky. I'm worried our school outdoor bazaar will be ruined.\"\nEdo: \"Don't worry too much. _______________ the rain stops before the event starts at 9 a.m.\"",
+                        question: "Which phrase best completes Edo's sentence?",
+                        options: [
+                            "I hope",
+                            "I wish",
+                            "I congratulate",
+                            "I refuse"
+                        ],
+                        answer: 0,
+                        explanation: "'I hope' digunakan untuk menyatakan harapan yang realistis dan mungkin terjadi di masa depan."
+                    },
+                    {
+                        id: 11,
+                        type: "pg",
+                        passage: "FOOD LABEL — ORGANIC OATMEAL COOKIES\nIngredients: Whole grain oats, organic cane sugar, coconut oil, raisins, cinnamon, sea salt.\nBest Before: 18 November 2027.\nStorage: Keep in a cool, dry place and seal tightly after opening.",
+                        question: "What should consumers do after opening the cookie package?",
+                        options: [
+                            "Store it inside a freezer immediately.",
+                            "Seal it tightly and keep it in a cool, dry place.",
+                            "Consume all the cookies before November 2025.",
+                            "Mix the cookies with warm water."
+                        ],
+                        answer: 1,
+                        explanation: "Petunjuk penyimpanan (Storage): 'Keep in a cool, dry place and seal tightly after opening.'"
+                    },
+                    {
+                        id: 12,
+                        type: "pg",
+                        passage: "Lina: \"Why are you wearing a thick jacket today, Bayu?\"\nBayu: \"I have a slight fever, so I wear it _______________ catch a cold.\"",
+                        question: "Which conjunction of purpose best completes Bayu's sentence?",
+                        options: [
+                            "in order to",
+                            "so that",
+                            "in order not to",
+                            "because of"
+                        ],
+                        answer: 2,
+                        explanation: "'in order not to + V1' digunakan untuk menyatakan tujuan agar tidak terjadi sesuatu ('agar tidak masuk angin')."
+                    },
+                    {
+                        id: 13,
+                        type: "pg",
+                        passage: "Raka: \"What are you doing this weekend, Maya?\"\nMaya: \"I'm going to visit my grandmother in Bandung _______________ help her harvest vegetables in her garden.\"",
+                        question: "Which conjunction of purpose is grammatically correct for the blank?",
+                        options: [
+                            "so that",
+                            "to",
+                            "for",
+                            "in order that"
+                        ],
+                        answer: 1,
+                        explanation: "Kata 'to' diikuti langsung oleh kata kerja dasar (bare infinitive) 'help', sedangkan 'so that' harus diikuti klausa (subjek + predikat)."
+                    },
+                    {
+                        id: 14,
+                        type: "pg",
+                        passage: "Long ago, a greedy merchant lost his bag containing 100 gold coins. He announced a reward for anyone who found it. A poor farmer found the bag and returned it honestly. However, the merchant lied and claimed there had been 200 coins inside, refusing to pay the reward. The village judge ruled that the bag could not belong to the merchant and gave it to the honest farmer.",
+                        question: "What can we learn from the story above?",
+                        options: [
+                            "Lying to others will help us save more money.",
+                            "Honesty is always rewarded while greed leads to loss.",
+                            "Farmers should never return lost items to merchants.",
+                            "Judges always support wealthy people in court."
+                        ],
+                        answer: 1,
+                        explanation: "Pesan moral cerita adalah kejujuran petani membuahkan hasil baik, sedangkan keserakahan pedagang membuatnya kehilangan kantong emasnya."
+                    },
+                    {
+                        id: 15,
+                        type: "pg",
+                        passage: "Blue whales (Balaenoptera musculus) are marine mammals and the largest animals ever known to have lived on Earth. Reaching lengths of up to 30 meters and weights of over 150 metric tons, they feed almost exclusively on tiny shrimp-like crustaceans called krill.",
+                        question: "What is the primary diet of blue whales?",
+                        options: [
+                            "Large sharks and sea turtles",
+                            "Seaweed and coral reefs",
+                            "Tiny crustaceans known as krill",
+                            "Deep-sea octopuses and dolphins"
+                        ],
+                        answer: 2,
+                        explanation: "Disebutkan pada teks: 'they feed almost exclusively on tiny shrimp-like crustaceans called krill.'"
+                    },
+                    {
+                        id: 16,
+                        type: "pg",
+                        question: "Identify the correct Passive Voice transformation:\n\"The school principal will announce the winners tomorrow morning.\"",
+                        options: [
+                            "The winners will announced by the school principal tomorrow morning.",
+                            "The winners will be announced by the school principal tomorrow morning.",
+                            "The winners are announced by the school principal tomorrow morning.",
+                            "The winners were announced by the school principal tomorrow morning."
+                        ],
+                        answer: 1,
+                        explanation: "Simple Future Active ('will + V1') berubah menjadi Simple Future Passive ('will be + V3')."
+                    },
+                    {
+                        id: 17,
+                        type: "pg",
+                        passage: "How to Operate a Digital Rice Cooker:\n1. Measure the rice with the measuring cup and wash it thoroughly.\n2. Put the washed rice into the inner pot and add water according to the scale.\n3. Wipe the outer surface of the inner pot dry, then place it inside the cooker.\n4. Close the lid firmly, plug in the power cord, and press the 'Cook' button.",
+                        question: "Why should you wipe the outer surface of the inner pot before placing it inside the cooker?",
+                        options: [
+                            "To make the rice taste sweeter.",
+                            "To keep the heating plate dry and prevent electrical damage.",
+                            "To reduce the amount of water inside the pot.",
+                            "To speed up the washing process."
+                        ],
+                        answer: 1,
+                        explanation: "Mengeringkan bagian luar panci (inner pot) bertujuan mencegah air mengenai elemen pemanas listrik di dalam rice cooker."
+                    },
+                    {
+                        id: 18,
+                        type: "pg",
+                        passage: "Teacher: \"You must drink enough water every day _______________ you can stay hydrated and focused during lessons.\"",
+                        question: "Which conjunction best fits the blank space?",
+                        options: [
+                            "in order to",
+                            "so that",
+                            "to",
+                            "in order not to"
+                        ],
+                        answer: 1,
+                        explanation: "Setelah titik-titik terdapat subjek dan kata kerja ('you can stay'), sehingga konjungsi tujuan yang tepat adalah 'so that'."
+                    },
+                    {
+                        id: 19,
+                        type: "pg",
+                        passage: "Sinta: \"Look! My painting won the first place in the city art exhibition!\"\nDewa: \"_______________ Your hard work and creativity truly paid off!\"",
+                        question: "What is the best response for Dewa?",
+                        options: [
+                            "I'm sorry to hear that.",
+                            "That's awesome! Congratulations!",
+                            "I hope you will lose next year.",
+                            "Never mind, it's not a big deal."
+                        ],
+                        answer: 1,
+                        explanation: "'That's awesome! Congratulations!' adalah ungkapan kekaguman dan selamat atas prestasi teman."
+                    },
+                    {
+                        id: 20,
+                        type: "pg",
+                        passage: "Cendrawasih, or Birds-of-Paradise, are native to Papua and eastern Indonesia. Male Cendrawasih are famous for their vibrant, elaborate plumage in shades of yellow, red, blue, and emerald green, which they display during complex courtship dances to attract mates.",
+                        question: "Why do male Birds-of-Paradise perform complex dances?",
+                        options: [
+                            "To scare away predators from their nests.",
+                            "To attract female mates during courtship.",
+                            "To search for fruits in tall rainforest trees.",
+                            "To migrate across the ocean every winter."
+                        ],
+                        answer: 1,
+                        explanation: "Teks menjelaskan bahwa burung jantan memamerkan bulu indahnya melalui tarian untuk menarik pasangan ('to attract mates')."
+                    },
+
+                    // --- NO 21 - 24: PILIHAN GANDA KOMPLEKS (TEPAT 4 PERNYATAAN) ---
+                    {
+                        id: 21,
+                        type: "pgk",
+                        passage: "Bawang Merah and Bawang Putih is a classic Indonesian folktale. Bawang Putih was kind, diligent, and respectful to her stepmother and stepsister, Bawang Merah. One day, Bawang Putih helped an old woman wash clothes and received a magic pumpkin containing gold and jewelry. Out of greed, Bawang Merah imitated her sister but was rude to the old woman, so her pumpkin contained venomous snakes instead.",
+                        question: "Based on the story above, which TWO statements are TRUE? (Pilih lebih dari satu pernyataan yang benar)",
+                        options: [
+                            "Bawang Putih received gold and jewelry because of her kindness and hard work.",
+                            "Bawang Merah treated the old woman politely when asking for a pumpkin.",
+                            "The story teaches readers that greed and arrogance lead to bad consequences.",
+                            "Bawang Putih was the biological daughter of the cruel stepmother."
+                        ],
+                        answers: [0, 2],
+                        explanation: "Pernyataan 1 dan 3 benar sesuai isi teks. Pernyataan 2 salah karena Bawang Merah bersikap kasar, dan pernyataan 4 salah karena Bawang Putih adalah anak tiri."
+                    },
+                    {
+                        id: 22,
+                        type: "pgk",
+                        passage: "Mangrove forests grow along tropical and subtropical coastlines. Their tangled root systems stabilize shorelines, prevent coastal erosion, and protect inland areas from storm surges and tsunamis. In addition, mangroves serve as vital nurseries for fish, crabs, and shrimp, while absorbing large amounts of carbon dioxide from the atmosphere.",
+                        question: "Which ecological benefits of mangrove forests are mentioned in the text?",
+                        options: [
+                            "Preventing coastal erosion and stabilizing shorelines.",
+                            "Providing breeding and nursery habitats for marine creatures.",
+                            "Producing timber for large-scale commercial furniture.",
+                            "Absorbing high amounts of carbon dioxide from the air."
+                        ],
+                        answers: [0, 1, 3],
+                        explanation: "Teks menyebutkan 3 manfaat utama mangrove: mencegah erosi pantai, menjadi habitat pembesaran biota laut, dan menyerap karbon dioksida."
+                    },
+                    {
+                        id: 23,
+                        type: "pgk",
+                        question: "Identify which sentences are grammatically CORRECT in Passive Voice form!",
+                        options: [
+                            "English is spoken in many countries around the world.",
+                            "The letter was wrote by my cousin yesterday morning.",
+                            "All plastic bottles will be recycled by the student committee.",
+                            "The classroom are cleaned by the students every afternoon."
+                        ],
+                        answers: [0, 2],
+                        explanation: "Kalimat 1 ('is spoken') dan Kalimat 3 ('will be recycled') benar. Kalimat 2 seharusnya 'was written', kalimat 4 seharusnya 'is cleaned'."
+                    },
+                    {
+                        id: 24,
+                        type: "pgk",
+                        passage: "NUTRITION FACTS — OAT & HONEY GRANOLA BAR\nServing Size: 1 bar (40g)\nCalories: 170 kcal | Total Fat: 5g | Dietary Fiber: 4g | Sugars: 8g | Protein: 4g\nAllergen Information: Contains oats, honey, and almonds. Produced in a facility that also processes soy.",
+                        question: "Which statements are TRUE according to the nutrition label above?",
+                        options: [
+                            "Consuming two granola bars provides 340 kcal of energy.",
+                            "This product is completely safe for people with severe almond allergies.",
+                            "Each 40-gram serving contains 4 grams of dietary fiber and 4 grams of protein.",
+                            "The product does not contain any sugar at all."
+                        ],
+                        answers: [0, 2],
+                        explanation: "1 bar = 170 kcal (2 bar = 340 kcal), dan tiap 40g mengandung 4g serat serta 4g protein. Produk mengandung almond dan 8g gula."
+                    },
+
+                    // --- NO 25 - 28: BENAR / SALAH (TEPAT 4 PERNYATAAN) ---
+                    {
+                        id: 25,
+                        type: "bs",
+                        passage: "Malin Kundang was a poor boy who lived with his mother near a beach in West Sumatra. Years later, after working hard on a merchant ship, he became a wealthy captain and married a noblewoman. When his ship anchored at his hometown, Malin felt ashamed of his poor mother in ragged clothes and refused to acknowledge her. Heartbroken, his mother prayed to God, and a violent storm turned Malin Kundang into stone.",
+                        question: "Tentukan apakah setiap pernyataan berikut BENAR atau SALAH berdasarkan teks Malin Kundang!",
+                        statements: [
+                            "Malin Kundang became rich by inheriting treasure from his father.",
+                            "Malin refused to recognize his mother because he was embarrassed by her appearance.",
+                            "The setting of the story takes place in a coastal area of West Sumatra.",
+                            "The moral value of the story is to always respect and honor our parents."
+                        ],
+                        answers: [false, true, true, true],
+                        explanation: "1) Salah (ia kaya karena bekerja keras di kapal dagang). 2) Benar. 3) Benar. 4) Benar."
+                    },
+                    {
+                        id: 26,
+                        type: "bs",
+                        passage: "Bats are the only mammals capable of true and sustained flight. Unlike birds, whose wings are made of feathers, a bat's wings consist of a thin membrane of skin stretched over elongated finger bones. Most bats are nocturnal, meaning they sleep during the day and hunt at night using echolocation—emitting high-pitched sounds and listening to the echoes to locate insects.",
+                        question: "Tentukan apakah setiap pernyataan berikut BENAR atau SALAH berdasarkan Report Text tentang kelelawar!",
+                        statements: [
+                            "Bats belong to the mammal class and can fly continuously.",
+                            "A bat's wings are covered with thick feathers just like eagles.",
+                            "Nocturnal animals are active during the night and rest during the day.",
+                            "Echolocation helps bats find prey in the dark by using sound echoes."
+                        ],
+                        answers: [true, false, true, true],
+                        explanation: "1) Benar. 2) Salah (sayap kelelawar berupa selaput kulit tipis, bukan bulu). 3) Benar. 4) Benar."
+                    },
+                    {
+                        id: 27,
+                        type: "bs",
+                        question: "Tentukan apakah struktur tata bahasa (Grammar & Expressions) pada setiap kalimat berikut BENAR atau SALAH!",
+                        statements: [
+                            "\"Congratulations on your graduation!\" is used to praise someone's success.",
+                            "The passive form of \"She cleans the room\" is \"The room was cleaned by her.\"",
+                            "\"I agree with you\" is an expression used to show disagreement.",
+                            "In Narrative Text, the part where the problem reaches its peak is called Climax."
+                        ],
+                        answers: [true, false, false, true],
+                        explanation: "1) Benar. 2) Salah (seharusnya 'is cleaned'). 3) Salah ('I agree' berarti setuju). 4) Benar."
+                    },
+                    {
+                        id: 28,
+                        type: "bs",
+                        passage: "How to Make a Cup of Warm Lemon Honey:\n• Ingredients: 1 fresh lemon, 2 tablespoons of pure honey, 200 ml of warm water.\n• Steps: First, cut the lemon in half and squeeze the juice into a glass. Second, add two tablespoons of pure honey. Third, pour 200 ml of warm water (not boiling water, so the honey's nutrients remain intact). Stir well and serve immediately.",
+                        question: "Tentukan apakah pernyataan berikut BENAR atau SALAH berdasarkan teks prosedur di atas!",
+                        statements: [
+                            "We need 200 ml of boiling water to dissolve the honey.",
+                            "Warm water is recommended to preserve the nutrients in the honey.",
+                            "The lemon juice is squeezed into the glass before pouring the warm water.",
+                            "The text above is classified as a Procedure Text because it explains steps to make something."
+                        ],
+                        answers: [false, true, true, true],
+                        explanation: "1) Salah (disebutkan 'not boiling water'). 2) Benar. 3) Benar. 4) Benar."
+                    },
+
+                    // --- NO 29 - 30: URAIAN / ESAI ---
+                    {
+                        id: 29,
+                        type: "essay",
+                        question: "Ubahlah dua kalimat aktif berikut ke dalam bentuk Passive Voice yang benar!\na) People speak Bahasa Indonesia in all provinces of Indonesia.\nb) Alexander Graham Bell invented the telephone in 1876.",
+                        rubric: "a) Bahasa Indonesia is spoken (by people) in all provinces of Indonesia.\nb) The telephone was invented by Alexander Graham Bell in 1876.\n\nKriteria Penilaian:\n• Poin 50 untuk kalimat (a): Menggunakan Simple Present Passive 'is spoken'.\n• Poin 50 untuk kalimat (b): Menggunakan Simple Past Passive 'was invented'.",
+                        explanation: "Pada kalimat (a), kata kerja aktif 'speak' (Simple Present) diubah menjadi 'is + V3 (is spoken)'. Pada kalimat (b), kata kerja aktif 'invented' (Simple Past) diubah menjadi 'was + V3 (was invented)'."
+                    },
+                    {
+                        id: 30,
+                        type: "essay",
+                        question: "Tuliskan sebuah paragraf singkat dalam Bahasa Inggris (minimal 3–4 kalimat) yang berisi ucapan selamat (congratulation) dan harapan (hope/wish) kepada sahabatmu yang baru saja terpilih menjadi Ketua OSIS (Student Council President) di sekolah!",
+                        rubric: "Contoh Jawaban Ideal:\n\"Congratulations on being elected as the new Student Council President, Rani! I am so proud of your achievement because you worked very hard during the campaign. I hope you will become a wise and inspiring leader for all students. I wish you great success in running all your school programs!\"\n\nKriteria Penilaian:\n• Menggunakan ungkapan selamat (Congratulations on...) secara tepat.\n• Menggunakan ungkapan harapan (I hope... / I wish...) dengan tata bahasa yang sesuai konteks.",
+                        explanation: "Pastikan paragraf memuat ungkapan selamat atas pencapaian spesifik ('Congratulations on...') diikuti kalimat doa/harapan menggunakan 'I hope...' atau 'I wish...'."
+                    }
+                ]
+            },
+
+            seni: {
+                title: "Seni dan Prakarya",
+                durationSeconds: 90 * 60, // 90 menit = 5400 detik
+                questions: [
+                    // --- NO 1 - 20: PILIHAN GANDA ---
+                    {
+                        id: 1,
+                        type: "pg",
+                        question: "Aliran seni lukis yang penggambarannya sesuai dengan kenyataan kehidupan sehari-hari tanpa ditambah atau dikurangi (apa adanya), seperti karya Trubus atau Wardoyo, disebut aliran...",
+                        options: [
+                            "Surealisme",
+                            "Realisme",
+                            "Kubisme",
+                            "Ekspresionisme"
+                        ],
+                        answer: 1,
+                        explanation: "Realisme adalah aliran seni rupa yang melukiskan objek nyata kehidupan sehari-hari sebagaimana adanya tanpa ilusi."
+                    },
+                    {
+                        id: 2,
+                        type: "pg",
+                        question: "Teknik melukis dengan cara menyapukan cat air yang telah diencerkan menggunakan banyak air sehingga menghasilkan sapuan warna yang tipis dan transparan disebut teknik...",
+                        options: [
+                            "Plakat",
+                            "Aquarel",
+                            "Pointilis",
+                            "Tempra"
+                        ],
+                        answer: 1,
+                        explanation: "Teknik Aquarel menggunakan sapuan warna tipis dan transparan dengan media cat air."
+                    },
+                    {
+                        id: 3,
+                        type: "pg",
+                        question: "Berdasarkan fungsinya, patung yang dibuat dengan tujuan untuk memperingati atau mengenang peristiwa bersejarah maupun jasa seorang pahlawan disebut patung...",
+                        options: [
+                            "Patung Religi",
+                            "Patung Monumen",
+                            "Patung Arsitektur",
+                            "Patung Dekorasi"
+                        ],
+                        answer: 1,
+                        explanation: "Patung monumen berfungsi sebagai sarana peringatan terhadap peristiwa bersejarah atau jasa tokoh pahlawan."
+                    },
+                    {
+                        id: 4,
+                        type: "pg",
+                        question: "Teknik pembuatan patung dengan cara mengurangi sedikit demi sedikit bahan keras seperti kayu atau batu menggunakan alat pahat dan palu disebut teknik...",
+                        options: [
+                            "Butsir",
+                            "Cor (Cetak)",
+                            "Pahat",
+                            "Merakit (Assembling)"
+                        ],
+                        answer: 2,
+                        explanation: "Teknik pahat dilakukan dengan mengurangi bahan keras secara bertahap menggunakan alat pahat hingga membentuk patung."
+                    },
+                    {
+                        id: 5,
+                        type: "pg",
+                        question: "Seni grafis yang menggunakan klise/acuan cetak berupa permukaan yang menonjol (tinggi) untuk memindahkan tinta ke atas kertas, seperti cukil kayu (woodcut) dan stempel, termasuk jenis cetak...",
+                        options: [
+                            "Cetak Dalam (Intaglio Print)",
+                            "Cetak Tinggi (Relief Print)",
+                            "Cetak Datar (Planography)",
+                            "Cetak Saring (Screen Printing)"
+                        ],
+                        answer: 1,
+                        explanation: "Cetak tinggi menggunakan bagian permukaan acuan yang menonjol untuk menghantarkan tinta."
+                    },
+                    {
+                        id: 6,
+                        type: "pg",
+                        question: "Bahan alam berikut yang termasuk ke dalam kategori bahan keras alam untuk pembuatan kerajinan adalah...",
+                        options: [
+                            "Fiberglass, kaca, dan kaleng",
+                            "Kayu jati, bambu, dan rotan",
+                            "Tanah liat, plastisin, dan sabun",
+                            "Kertas karton, kain flanel, dan kulit"
+                        ],
+                        answer: 1,
+                        explanation: "Kayu, bambu, dan rotan berasal langsung dari alam serta bersifat keras dan pejal."
+                    },
+                    {
+                        id: 7,
+                        type: "pg",
+                        question: "Pada kerajinan lukis kaca khas Cirebon, proses melukis dilakukan secara terbalik di bagian belakang kaca dengan urutan tahapan yang tepat yaitu...",
+                        options: [
+                            "Mewarnai latar belakang → membuat sketsa → memberi warna objek utama",
+                            "Membuat outline/garis luar objek → mewarnai detail objek → memberi warna latar belakang",
+                            "Menutup seluruh kaca dengan cat → menggores kaca dengan paku",
+                            "Menempelkan kertas pola → mengecat latar belakang terlebih dahulu"
+                        ],
+                        answer: 1,
+                        explanation: "Lukis kaca dimulai dari pembuatan garis luar (outline), dilanjutkan pewarnaan detail objek, lalu menutup bagian akhir dengan warna latar."
+                    },
+                    {
+                        id: 8,
+                        type: "pg",
+                        question: "Komponen instalasi listrik rumah tangga yang berfungsi sebagai pengaman otomatis untuk memutus arus listrik ketika terjadi kelebihan beban (overload) atau korsleting adalah...",
+                        options: [
+                            "Stop kontak",
+                            "Sakelar tukar",
+                            "MCB (Miniature Circuit Breaker)",
+                            "Fitting lampu"
+                        ],
+                        answer: 2,
+                        explanation: "MCB memutus aliran listrik secara otomatis saat terjadi korsleting atau beban daya berlebih."
+                    },
+                    {
+                        id: 9,
+                        type: "pg",
+                        question: "Bahan pangan setengah jadi hasil pengolahan perikanan yang terbuat dari daging ikan giling yang dicampur tepung tapioka dan bumbu, lalu dibentuk lonjong dan direbus sebelum diiris tipis adalah...",
+                        options: [
+                            "Dendeng sapi",
+                            "Kerupuk ikan / Pempek lenjer",
+                            "Kornet daging",
+                            "Telur asin"
+                        ],
+                        answer: 1,
+                        explanation: "Daging ikan yang dihaluskan bersama tepung tapioka dan direbus merupakan prinsip dasar pembuatan pempek lenjer maupun kerupuk ikan."
+                    },
+                    {
+                        id: 10,
+                        type: "pg",
+                        question: "Metode pengolahan bahan pangan hasil peternakan dengan cara memasak menggunakan sedikit minyak di atas wajan datar dengan panas tinggi secara cepat disebut...",
+                        options: [
+                            "Boiling (Merebus)",
+                            "Steaming (Mengukus)",
+                            "Sautéing / Pan-frying (Menumis)",
+                            "Fermenting (Fermentasi)"
+                        ],
+                        answer: 2,
+                        explanation: "Sautéing/pan-frying menggunakan sedikit minyak dengan api besar untuk mematangkan bahan secara cepat."
+                    },
+                    {
+                        id: 11,
+                        type: "pg",
+                        question: "Aliran seni lukis yang dipelopori oleh Pablo Picasso dengan ciri khas penyederhanaan objek menjadi bentuk-bentuk geometris seperti kubus, segitiga, dan silinder adalah...",
+                        options: [
+                            "Romantisme",
+                            "Kubisme",
+                            "Impresionisme",
+                            "Naturalisme"
+                        ],
+                        answer: 1,
+                        explanation: "Kubisme mengubah bentuk objek alami menjadi susunan bidang-bidang geometris."
+                    },
+                    {
+                        id: 12,
+                        type: "pg",
+                        question: "Perbedaan utama antara teknik menyanyi solo (tunggal) dengan vokal grup terletak pada...",
+                        options: [
+                            "Vokal grup selalu diiringi orkestra penuh, sedangkan solo tanpa musik.",
+                            "Vokal grup memadukan pembagian suara (harmoni) beberapa penyanyi tanpa dirigen, sedangkan solo dibawakan satu orang.",
+                            "Menyanyi solo tidak memerlukan teknik pernapasan diafragma.",
+                            "Vokal grup wajib beranggotakan lebih dari 50 orang."
+                        ],
+                        answer: 1,
+                        explanation: "Vokal grup terdiri dari beberapa penyanyi (biasanya 3–12 orang) yang mengolah harmoni pembagian suara tanpa dirigen."
+                    },
+                    {
+                        id: 13,
+                        type: "pg",
+                        question: "Dalam seni tari kreasi, unsur pendukung yang berfungsi memperkuat karakter penari, memperjelas tema tarian, dan menambah keindahan visual gerak disebut...",
+                        options: [
+                            "Pola lantai",
+                            "Tata rias dan busana",
+                            "Wiraga",
+                            "Iringan internal"
+                        ],
+                        answer: 1,
+                        explanation: "Tata rias dan busana berfungsi membentuk karakter tokoh/tema tari serta mendukung estetika penampilan."
+                    },
+                    {
+                        id: 14,
+                        type: "pg",
+                        question: "Alat tangan kelistrikan yang memiliki ujung berlapis isolator dan dilengkapi lampu indikator kecil untuk mendeteksi ada tidaknya aliran arus listrik fase pada stop kontak disebut...",
+                        options: [
+                            "Tang kombinasi",
+                            "Tespen (Test Pen)",
+                            "Solder listrik",
+                            "Gergaji besi"
+                        ],
+                        answer: 1,
+                        explanation: "Tespen digunakan untuk mengecek keberadaan tegangan listrik pada penghantar atau stop kontak."
+                    },
+                    {
+                        id: 15,
+                        type: "pg",
+                        question: "Daerah di Jawa Tengah yang sangat terkenal sebagai sentra kerajinan ukir kayu jati berkualitas ekspor sejak masa lampau adalah...",
+                        options: [
+                            "Kasongan",
+                            "Jepara",
+                            "Plered",
+                            "Celuk"
+                        ],
+                        answer: 1,
+                        explanation: "Jepara merupakan kota sentra kerajinan seni ukir kayu jati yang terkenal di Indonesia dan mancanegara."
+                    },
+                    {
+                        id: 16,
+                        type: "pg",
+                        question: "Teknik pembuatan patung dengan cara memijit, menambah, dan mengurangi bahan lunak seperti tanah liat atau plastisin menggunakan alat sudip disebut teknik...",
+                        options: [
+                            "Butsir",
+                            "Pahat",
+                            "Cor",
+                            "Las"
+                        ],
+                        answer: 0,
+                        explanation: "Teknik butsir digunakan untuk bahan lunak (tanah liat/plastisin) dengan cara menambah dan mengurangi bahan menggunakan tangan dan sudip."
+                    },
+                    {
+                        id: 17,
+                        type: "pg",
+                        question: "Produk olahan pangan setengah jadi berbahan dasar daging sapi yang digiling halus, dibumbui, diawetkan, dan dikemas dalam kaleng kedap udara disebut...",
+                        options: [
+                            "Surimi",
+                            "Kornet (Corned Beef)",
+                            "Terasi",
+                            "Keju"
+                        ],
+                        answer: 1,
+                        explanation: "Kornet adalah daging sapi cincang yang diawetkan dan dikemas dalam kaleng sebagai bahan pangan setengah jadi."
+                    },
+                    {
+                        id: 18,
+                        type: "pg",
+                        question: "Tahap akhir (finishing) pada pembuatan kerajinan bambu atau kayu yang bertujuan menutup pori-pori kayu, menampilkan serat alami, serta melindunginya dari jamur dan rayap adalah...",
+                        options: [
+                            "Pemotongan batang",
+                            "Pelapisan pernis / politur",
+                            "Pengukuran sketsa",
+                            "Perendaman air garam"
+                        ],
+                        answer: 1,
+                        explanation: "Pelapisan pernis/politur pada tahap finishing berfungsi memperindah serat alami sekaligus melindungi kerajinan dari kelembapan dan jamur."
+                    },
+                    {
+                        id: 19,
+                        type: "pg",
+                        question: "Jenis kabel listrik berinti tunggal dengan selubung isolasi PVC satu lapis yang sering digunakan pada instalasi rumah tangga di dalam pipa pelindung (conduit) adalah kabel...",
+                        options: [
+                            "NYA",
+                            "NYM",
+                            "NYY",
+                            "NYAF"
+                        ],
+                        answer: 0,
+                        explanation: "Kabel NYA berinti tunggal dengan satu lapis isolasi PVC sehingga pemasangannya wajib menggunakan pipa pelindung."
+                    },
+                    {
+                        id: 20,
+                        type: "pg",
+                        question: "Teknik memasak bahan makanan dalam cairan yang mendidih pada suhu sekitar 100°C hingga bahan menjadi lunak dan matang merata disebut...",
+                        options: [
+                            "Grilling (Memanggang)",
+                            "Boiling (Merebus)",
+                            "Deep Frying (Menggoreng banyak minyak)",
+                            "Smoking (Mengasap)"
+                        ],
+                        answer: 1,
+                        explanation: "Boiling adalah teknik merebus bahan makanan dalam air atau kaldu mendidih (100°C)."
+                    },
+
+                    // --- NO 21 - 24: PILIHAN GANDA KOMPLEKS (TEPAT 4 PERNYATAAN) ---
+                    {
+                        id: 21,
+                        type: "pgk",
+                        question: "Perhatikan ciri-ciri aliran seni lukis berikut! Manakah DUA pernyataan yang merupakan ciri aliran Ekspresionisme?",
+                        options: [
+                            "Mengutamakan kebebasan pengungkapan perasaan dan gejolak jiwa pelukisnya.",
+                            "Bentuk objek cenderung terdistorsi dan warna digunakan secara emosional.",
+                            "Objek dilukis dengan bentuk geometris seperti kubus, silinder, dan kerucut.",
+                            "Menggambarkan suasana mimpi dan alam bawah sadar yang tidak logis."
+                        ],
+                        answers: [0, 1],
+                        explanation: "Ekspresionisme (seperti karya Affandi) menonjolkan luapan emosi/perasaan pelukis melalui sapuan spontan dan distorsi bentuk. Opsi 3 adalah Kubisme, opsi 4 Surealisme."
+                    },
+                    {
+                        id: 22,
+                        type: "pgk",
+                        question: "Dalam pembuatan karya seni grafis dengan teknik Cetak Saring (Sablon), alat dan bahan utama yang wajib disiapkan meliputi...",
+                        options: [
+                            "Screen (kain gasa berbingkai) dengan kerapatan pori tertentu",
+                            "Rakel untuk menyaput dan menekan tinta sablon",
+                            "Pahat lengkung dan palu kayu untuk mencukil papan",
+                            "Obat afdruk (emulsi peka cahaya) untuk memindahkan desain ke screen"
+                        ],
+                        answers: [0, 1, 3],
+                        explanation: "Cetak saring membutuhkan screen, rakel, tinta sablon, dan obat afdruk. Pahat dan palu digunakan untuk cetak tinggi."
+                    },
+                    {
+                        id: 23,
+                        type: "pgk",
+                        question: "Berikut ini yang merupakan keunggulan rotan sebagai bahan kerajinan bahan keras alam adalah...",
+                        options: [
+                            "Memiliki ruas batang yang lebih kuat dan lentur dibandingkan bambu.",
+                            "Dapat dibentuk melengkung setelah melalui proses pengukupan/pemanasan.",
+                            "Tahan terhadap api langsung dan tidak mudah terbakar.",
+                            "Memiliki tekstur serat alami yang estetis dan ringan."
+                        ],
+                        answers: [0, 1, 3],
+                        explanation: "Rotan memiliki sifat kuat, lentur, mudah ditekuk setelah dipanaskan, dan bertekstur alami indah, namun tetap mudah terbakar api."
+                    },
+                    {
+                        id: 24,
+                        type: "pgk",
+                        question: "Manakah produk pangan setengah jadi berikut yang berasal dari bahan baku hasil peternakan dan perikanan?",
+                        options: [
+                            "Bakso ikan dan surimi beku",
+                            "Daging kornet dan dendeng daging",
+                            "Tepung tapioka dan gaplek singkong",
+                            "Fillet ikan dori dan telur asin"
+                        ],
+                        answers: [0, 1, 3],
+                        explanation: "Bakso ikan/surimi, kornet/dendeng, serta fillet ikan/telur asin berasal dari peternakan & perikanan. Tapioka dan gaplek berasal dari singkong."
+                    },
+
+                    // --- NO 25 - 28: BENAR / SALAH (TEPAT 4 PERNYATAAN) ---
+                    {
+                        id: 25,
+                        type: "bs",
+                        question: "Tentukan apakah setiap pernyataan mengenai Seni Lukis dan Seni Patung berikut BENAR atau SALAH!",
+                        statements: [
+                            "Lukisan bergaya Naturalisme menonjolkan keindahan alam yang harmonis dan proporsional.",
+                            "Tanah liat dan plastisin termasuk bahan lunak untuk membuat patung dengan teknik butsir.",
+                            "Patung dada (torso) menampilkan sosok manusia secara utuh dari kepala hingga ujung kaki.",
+                            "Palet adalah alat yang digunakan pelukis untuk mencampur cat sebelum disapukan ke kanvas."
+                        ],
+                        answers: [true, true, false, true],
+                        explanation: "1) Benar. 2) Benar. 3) Salah (torso hanya menampilkan bagian badan tanpa kepala, lengan, dan kaki). 4) Benar."
+                    },
+                    {
+                        id: 26,
+                        type: "bs",
+                        question: "Tentukan apakah setiap pernyataan mengenai Kelistrikan dan Kerajinan Bahan Keras berikut BENAR atau SALAH!",
+                        statements: [
+                            "Kabel jenis NYA memiliki isolasi tunggal dan biasanya dipasang di dalam pipa pelindung.",
+                            "Tespen digunakan untuk mengetahui ada tidaknya tegangan listrik pada suatu penghantar.",
+                            "Kaca dan logam termasuk contoh bahan keras alam yang langsung tersedia di hutan.",
+                            "Finishing amplas dan pernis pada kerajinan kayu bertujuan memperhalus permukaan dan melindungi dari jamur."
+                        ],
+                        answers: [true, true, false, true],
+                        explanation: "1) Benar. 2) Benar. 3) Salah (kaca dan logam olahan adalah bahan keras buatan). 4) Benar."
+                    },
+                    {
+                        id: 27,
+                        type: "bs",
+                        question: "Tentukan apakah pernyataan mengenai Pengolahan Hasil Peternakan dan Perikanan berikut BENAR atau SALAH!",
+                        statements: [
+                            "Ikan bandeng, lele, dan nila merupakan contoh ikan budidaya perairan tawar dan payau.",
+                            "Tujuan pengolahan bahan pangan menjadi produk setengah jadi adalah memperpanjang masa simpan.",
+                            "Pengasapan ikan hanya bertujuan mengubah warna ikan tanpa mengurangi kadar airnya.",
+                            "Daging unggas seperti ayam dan bebek merupakan sumber protein hewani yang penting bagi tubuh."
+                        ],
+                        answers: [true, true, false, true],
+                        explanation: "1) Benar. 2) Benar. 3) Salah (pengasapan mengurangi kadar air sehingga ikan lebih awet). 4) Benar."
+                    },
+                    {
+                        id: 28,
+                        type: "bs",
+                        question: "Tentukan apakah pernyataan mengenai Seni Grafis dan Seni Musik berikut BENAR atau SALAH!",
+                        statements: [
+                            "Cetak dalam (Intaglio) menggunakan pelat logam yang digores/dietsa agar tinta masuk ke cekungan.",
+                            "Stempel karet merupakan contoh penerapan sederhana dari prinsip cetak tinggi.",
+                            "Aransemen vokal adalah kegiatan menggubah lagu agar dapat dinyanyikan dalam beberapa pembagian suara.",
+                            "Dalam seni grafis, klise atau acuan cetak hanya dapat digunakan untuk satu kali pencetakan saja."
+                        ],
+                        answers: [true, true, true, false],
+                        explanation: "1) Benar. 2) Benar. 3) Benar. 4) Salah (keunggulan seni grafis adalah klise dapat mencetak karya secara berulang/ganda)."
+                    },
+
+                    // --- NO 29 - 30: URAIAN / ESAI ---
+                    {
+                        id: 29,
+                        type: "essay",
+                        question: "Jelaskan perbedaan antara Bahan Keras Alam dan Bahan Keras Buatan dalam pembuatan produk kerajinan, serta sebutkan masing-masing 3 contoh bahannya!",
+                        rubric: "• Bahan Keras Alam adalah bahan kerajinan yang diperoleh langsung dari lingkungan alam sekitar dan memiliki sifat fisik keras/pejal tanpa melalui proses pengolahan kimiawi pabrik. Contoh: Kayu (jati, mahoni), bambu, dan rotan.\n• Bahan Keras Buatan adalah bahan kerajinan yang telah diolah manusia/pabrik dari berbagai campuran zat sehingga menjadi keras dan padat. Contoh: Kaca, logam (besi, tembaga, kaleng), dan fiberglass.\n\nKriteria Penilaian:\n• Poin 50 untuk definisi & 3 contoh Bahan Keras Alam.\n• Poin 50 untuk definisi & 3 contoh Bahan Keras Buatan.",
+                        explanation: "Perbedaan pokok terletak pada asal bahan: bahan keras alam berasal langsung dari alam (kayu, bambu, rotan), sedangkan bahan keras buatan merupakan hasil olahan industri/manusia (kaca, logam, fiberglass)."
+                    },
+                    {
+                        id: 30,
+                        type: "essay",
+                        question: "Mengapa pengolahan hasil peternakan dan perikanan menjadi produk pangan setengah jadi (seperti surimi, dendeng, kornet, dan fillet ikan) sangat penting dilakukan? Sebutkan minimal 3 manfaatnya!",
+                        rubric: "Manfaat pengolahan bahan pangan hasil peternakan dan perikanan menjadi produk setengah jadi:\n1. Memperpanjang masa simpan (daya awet) karena kadar air berkurang atau dikemas kedap udara.\n2. Mempermudah proses penyimpanan, pengemasan, dan distribusi jarak jauh tanpa cepat membusuk.\n3. Meningkatkan nilai ekonomis dan fleksibilitas bahan karena dapat diolah kembali menjadi beragam hidangan siap saji secara praktis.\n\nKriteria Penilaian:\n• Menyebutkan minimal 3 manfaat yang logis dan relevan dengan pengolahan pangan setengah jadi.",
+                        explanation: "Produk pangan setengah jadi mengatasi sifat daging dan ikan yang mudah rusak (perishable), memperpanjang masa simpan, memudahkan distribusi, dan meningkatkan nilai jual."
+                    }
+                ]
+            }
+        };
+
+        // ==================== APPLICATION STATE ====================
+        let selectedSubjectKey = 'inggris';
+        let currentQuestionIndex = 0;
+        let userAnswers = {};
+        let doubtFlags = {}; // tracks "ragu-ragu" per question index
+        let timerInterval = null;
+        let remainingSeconds = 90 * 60; // 5400 seconds = 90 minutes
+        let examStartTimestamp = null;
+
+        // ==================== HELPER: FORMAT HH:MM:SS ====================
+        function formatHMS(totalSecs) {
+            const safe = Math.max(0, totalSecs);
+            const hrs = Math.floor(safe / 3600);
+            const mins = Math.floor((safe % 3600) / 60);
+            const secs = safe % 60;
+            return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        // ==================== PAGE 1: HOME ACTIONS ====================
+        function selectSubject(key) {
+            playTone(540, 0.05);
+            selectedSubjectKey = key;
+
+            const cardInggris = document.getElementById('card-inggris');
+            const cardSeni = document.getElementById('card-seni');
+            const badgeInggris = document.getElementById('badge-inggris');
+            const badgeSeni = document.getElementById('badge-seni');
+            const hint = document.getElementById('selectedSubjectHint');
+
+            if (key === 'inggris') {
+                cardInggris.className = "option-card cursor-pointer bg-white rounded-2xl p-4 border-2 border-brand-600 bg-brand-50/30 shadow-sm relative";
+                badgeInggris.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-600 text-white";
+                badgeInggris.textContent = "Dipilih";
+
+                cardSeni.className = "option-card cursor-pointer bg-white rounded-2xl p-4 border-2 border-slate-200 hover:border-brand-300 shadow-sm relative";
+                badgeSeni.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500";
+                badgeSeni.textContent = "Pilih";
+
+                hint.innerHTML = `Mapel terpilih: <span class="font-bold text-brand-700">Bahasa Inggris</span> • Timer <span class="font-bold">01:30:00</span> dimulai setelah tombol ditekan.`;
+            } else {
+                cardSeni.className = "option-card cursor-pointer bg-white rounded-2xl p-4 border-2 border-brand-600 bg-brand-50/30 shadow-sm relative";
+                badgeSeni.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-600 text-white";
+                badgeSeni.textContent = "Dipilih";
+
+                cardInggris.className = "option-card cursor-pointer bg-white rounded-2xl p-4 border-2 border-slate-200 hover:border-brand-300 shadow-sm relative";
+                badgeInggris.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500";
+                badgeInggris.textContent = "Pilih";
+
+                hint.innerHTML = `Mapel terpilih: <span class="font-bold text-brand-700">Seni dan Prakarya</span> • Timer <span class="font-bold">01:30:00</span> dimulai setelah tombol ditekan.`;
+            }
+        }
+
+        function startExam() {
+            playTone(680, 0.1);
+            const subject = EXAM_DATA[selectedSubjectKey];
+            currentQuestionIndex = 0;
+            userAnswers = {};
+            doubtFlags = {};
+            remainingSeconds = subject.durationSeconds; // 5400s (90 minutes)
+            examStartTimestamp = Date.now();
+
+            // Initialize structured empty states
+            subject.questions.forEach((q, idx) => {
+                if (q.type === 'pgk') userAnswers[idx] = [];
+                if (q.type === 'bs') userAnswers[idx] = [null, null, null, null];
+                if (q.type === 'essay') userAnswers[idx] = '';
+            });
+
+            // Switch Page Views
+            document.getElementById('homePage').classList.add('hidden');
+            document.getElementById('resultPage').classList.add('hidden');
+            const examPage = document.getElementById('examPage');
+            examPage.classList.remove('hidden');
+            examPage.classList.add('flex');
+
+            // Update Sticky Header & Start Countdown NOW
+            document.getElementById('headerTitle').textContent = subject.title.toUpperCase();
+            document.getElementById('headerSubtitle').textContent = 'PSAS Kelas 9 • 30 Soal';
+            const timerContainer = document.getElementById('timerContainer');
+            timerContainer.classList.remove('hidden');
+            timerContainer.classList.add('flex');
+
+            startTimer();
+            renderQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==================== TIMER LOGIC (90 MINUTES) ====================
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            updateTimerDisplay();
+
+            timerInterval = setInterval(() => {
+                remainingSeconds--;
+                updateTimerDisplay();
+
+                if (remainingSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    submitExam(true);
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const display = document.getElementById('timerDisplay');
+            const container = document.getElementById('timerContainer');
+            display.textContent = formatHMS(remainingSeconds);
+
+            // Warning state when <= 10 minutes (600 seconds) remaining
+            if (remainingSeconds <= 600) {
+                container.classList.remove('text-brand-700', 'border-brand-200', 'bg-white');
+                container.classList.add('text-rose-600', 'border-rose-300', 'bg-rose-50');
+            } else {
+                container.classList.add('text-brand-700', 'border-brand-200', 'bg-white');
+                container.classList.remove('text-rose-600', 'border-rose-300', 'bg-rose-50');
+            }
+        }
+
+        // ==================== QUESTION STATUS & RENDERING ====================
+        function isQuestionAnswered(idx) {
+            const q = EXAM_DATA[selectedSubjectKey].questions[idx];
+            const ans = userAnswers[idx];
+            if (q.type === 'pg') return ans !== undefined && ans !== null;
+            if (q.type === 'pgk') return Array.isArray(ans) && ans.length > 0;
+            if (q.type === 'bs') return Array.isArray(ans) && ans.every(v => v === true || v === false);
+            if (q.type === 'essay') return typeof ans === 'string' && ans.trim().length > 0;
+            return false;
+        }
+
+        function getAnsweredCount() {
+            const total = EXAM_DATA[selectedSubjectKey].questions.length;
+            let count = 0;
+            for (let i = 0; i < total; i++) {
+                if (isQuestionAnswered(i)) count++;
+            }
+            return count;
+        }
+
+        function renderQuickNumberStrip() {
+            const total = EXAM_DATA[selectedSubjectKey].questions.length;
+            const strip = document.getElementById('quickNumberStrip');
+            let html = '';
+            for (let i = 0; i < total; i++) {
+                const isCurrent = i === currentQuestionIndex;
+                const isDoubt = !!doubtFlags[i];
+                const answered = isQuestionAnswered(i);
+
+                let cls = "min-w-[30px] h-7 px-1.5 rounded-lg text-[11px] font-extrabold transition shrink-0 ";
+                if (isCurrent) {
+                    cls += "bg-white text-brand-700 border-2 border-brand-600 shadow-2xs";
+                } else if (isDoubt) {
+                    cls += "bg-amber-400 text-slate-900";
+                } else if (answered) {
+                    cls += "bg-brand-600 text-white";
+                } else {
+                    cls += "bg-slate-100 text-slate-600 hover:bg-slate-200";
+                }
+                html += `<button type="button" id="strip-btn-${i}" onclick="jumpToQuestion(${i})" class="${cls}">${i + 1}</button>`;
+            }
+            strip.innerHTML = html;
+
+            const activeEl = document.getElementById(`strip-btn-${currentQuestionIndex}`);
+            if (activeEl) {
+                activeEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }
+        }
+
+        function renderQuestion() {
+            const subject = EXAM_DATA[selectedSubjectKey];
+            const total = subject.questions.length;
+            const q = subject.questions[currentQuestionIndex];
+
+            // Update Badges & Progress
+            document.getElementById('questionNumberBadge').textContent = `Soal ${currentQuestionIndex + 1} / ${total}`;
+            const typeNames = {
+                pg: 'Pilihan Ganda',
+                pgk: 'PG Kompleks (4 Pernyataan)',
+                bs: 'Benar / Salah (4 Pernyataan)',
+                essay: 'Uraian / Esai'
+            };
+            document.getElementById('questionTypeBadge').textContent = typeNames[q.type];
+            document.getElementById('answeredCountMini').textContent = getAnsweredCount
